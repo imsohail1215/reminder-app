@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Reminder - Health & Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2D3436;
+            --light: #F8F9FA;
+            --success: #6BCB77;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .heart-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .setup-section {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .setup-section h2 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setup-section h2::before {
+            content: "⚙️";
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 0.95em;
+        }
+
+        input[type="time"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="time"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF5252 100%);
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #FF6B6B;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: #FF5252;
+        }
+
+        .reminders-section {
+            margin-top: 30px;
+        }
+
+        .reminders-section h2 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reminders-section h2::before {
+            content: "🔔";
+            font-size: 1.3em;
+        }
+
+        .reminder-item {
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .reminder-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+        }
+
+        .reminder-item.active {
+            background: linear-gradient(135deg, rgba(76, 205, 196, 0.1) 0%, rgba(255, 230, 109, 0.1) 100%);
+            border-color: var(--secondary);
+        }
+
+        .reminder-info h3 {
+            font-size: 1em;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .reminder-info p {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .reminder-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-badge.inactive {
+            background: #FFE0E0;
+            color: var(--primary);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        .status-dot.active {
+            background: var(--success);
+        }
+
+        .status-dot.inactive {
+            background: #CCC;
+            animation: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #1565C0;
+            line-height: 1.6;
+        }
+
+        .permission-banner {
+            background: #FFF3CD;
+            border: 2px solid #FFC107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        .permission-banner button {
+            padding: 8px 16px;
+            margin-top: 10px;
+            background: #FFC107;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .success-message {
+            display: none;
+            background: #D4EDDA;
+            border: 2px solid #28A745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .reminder-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .reminder-status {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="heart-icon">❤️</div>
+            <h1>Care Reminder</h1>
+            <p>Stay healthy with timely reminders</p>
+        </div>
+
+        <div class="content">
+            <div id="successMessage" class="success-message">
+                ✅ Reminders activated successfully! Keep your browser open or it may not work.
+            </div>
+
+            <div id="permissionBanner" class="permission-banner" style="display: none;">
+                🔔 Notifications are disabled. Click below to enable reminders on this device.
+                <button onclick="requestNotificationPermission()">Enable Notifications</button>
+            </div>
+
+            <div class="setup-section">
+                <h2>Setup Your Reminders</h2>
+                
+                <div class="form-group">
+                    <label for="reminderName">Reminder Name</label>
+                    <input type="text" id="reminderName" placeholder="e.g., Drink Water, Take Medicine" value="Drink Water">
+                </div>
+
+                <div class="form-group">
+                    <label for="startTime">Start Time</label>
+                    <input type="time" id="startTime" value="10:00">
+                </div>
+
+                <div class="form-group">
+                    <label for="interval">Repeat Every (hours)</label>
+                    <input type="number" id="interval" min="1" max="24" value="2" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="endTime">Stop Reminders At (optional)</label>
+                    <input type="time" id="endTime" value="22:00">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="addReminder()">Add Reminder</button>
+                </div>
+            </div>
+
+            <div class="reminders-section">
+                <h2>Active Reminders</h2>
+                <div id="remindersList"></div>
+                <div id="emptyState" class="empty-state">
+                    <p>📭 No reminders yet</p>
+                    <p style="font-size: 0.8em;">Add a reminder above to get started</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Tips:</strong><br>
+                • Enable notifications to receive alerts<br>
+                • Keep the browser tab open for reminders to work<br>
+                • Reminders will be saved on this device<br>
+                • You can add multiple reminders for different tasks
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const REMINDERS_STORAGE_KEY = 'careReminders';
+        const INTERVALS_STORAGE_KEY = 'reminderIntervals';
+        let activeIntervals = {};
+
+        // Check notification permission on load
+        function checkNotificationPermission() {
+            if ('Notification' in window) {
+                if (Notification.permission === 'default') {
+                    document.getElementById('permissionBanner').style.display = 'block';
+                } else if (Notification.permission === 'granted') {
+                    document.getElementById('permissionBanner').style.display = 'none';
+                }
+            }
+        }
+
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        document.getElementById('permissionBanner').style.display = 'none';
+                        new Notification('Care Reminder', {
+                            body: 'Notifications enabled! You will receive reminders.',
+                            icon: '❤️'
+                        });
+                    }
+                });
+            }
+        }
+
+        function addReminder() {
+            const name = document.getElementById('reminderName').value.trim();
+            const startTime = document.getElementById('startTime').value;
+            const interval = parseInt(document.getElementById('interval').value);
+            const endTime = document.getElementById('endTime').value;
+
+            if (!name || !startTime) {
+                alert('Please fill in Reminder Name and Start Time');
+                return;
+            }
+
+            const reminder = {
+                id: Date.now(),
+                name: name,
+                startTime: startTime,
+                interval: interval,
+                endTime: endTime,
+                active: true,
+                createdAt: new Date().toLocaleString()
+            };
+
+            let reminders = getReminders();
+            reminders.push(reminder);
+            saveReminders(reminders);
+
+            startReminderInterval(reminder);
+            renderReminders();
+            showSuccessMessage();
+
+            // Reset form
+            document.getElementById('reminderName').value = 'Drink Water';
+            document.getElementById('interval').value = 2;
+        }
+
+        function startReminderInterval(reminder) {
+            if (activeIntervals[reminder.id]) {
+                clearInterval(activeIntervals[reminder.id]);
+            }
+
+            function checkAndNotify() {
+                const now = new Date();
+                const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                const startTime = reminder.startTime;
+                const endTime = reminder.endTime;
+
+                // Check if current time is within the reminder window
+                if (timeInRange(currentTime, startTime, endTime)) {
+                    sendNotification(reminder.name);
+                }
+            }
+
+            // Check immediately
+            checkAndNotify();
+
+            // Then set interval (in milliseconds)
+            const intervalMs = reminder.interval * 60 * 60 * 1000;
+            activeIntervals[reminder.id] = setInterval(checkAndNotify, intervalMs);
+        }
+
+        function timeInRange(current, start, end) {
+            const currentMinutes = timeToMinutes(current);
+            const startMinutes = timeToMinutes(start);
+            const endMinutes = timeToMinutes(end);
+
+            if (startMinutes <= endMinutes) {
+                return currentMinutes >= startMinutes && currentMinutes <= endMinutes;
+            } else {
+                // Handle case where end time is next day
+                return currentMinutes >= startMinutes || currentMinutes <= endMinutes;
+            }
+        }
+
+        function timeToMinutes(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+
+        function sendNotification(reminderName) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('🔔 ' + reminderName, {
+                    body: 'Time for: ' + reminderName,
+                    tag: 'care-reminder-' + reminderName,
+                    requireInteraction: true,
+                    badge: '❤️'
+                });
+            }
+
+            // Fallback: Browser title alert
+            playSound();
+        }
+
+        function playSound() {
+            // Create a simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('Audio not available');
+            }
+        }
+
+        function deleteReminder(id) {
+            if (confirm('Delete this reminder?')) {
+                clearInterval(activeIntervals[id]);
+                delete activeIntervals[id];
+
+                let reminders = getReminders();
+                reminders = reminders.filter(r => r.id !== id);
+                saveReminders(reminders);
+                renderReminders();
+            }
+        }
+
+        function toggleReminder(id) {
+            let reminders = getReminders();
+            const reminder = reminders.find(r => r.id === id);
+            if (reminder) {
+                reminder.active = !reminder.active;
+                saveReminders(reminders);
+
+                if (reminder.active) {
+                    startReminderInterval(reminder);
+                } else {
+                    clearInterval(activeIntervals[id]);
+                }
+                renderReminders();
+            }
+        }
+
+        function getReminders() {
+            const stored = localStorage.getItem(REMINDERS_STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveReminders(reminders) {
+            localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(reminders));
+        }
+
+        function renderReminders() {
+            const reminders = getReminders();
+            const list = document.getElementById('remindersList');
+            const empty = document.getElementById('emptyState');
+
+            if (reminders.length === 0) {
+                list.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            list.innerHTML = reminders.map(reminder => `
+                <div class="reminder-item ${reminder.active ? 'active' : ''}">
+                    <div class="reminder-info">
+                        <h3>${reminder.name}</h3>
+                        <p>⏰ ${reminder.startTime} every ${reminder.interval}h${reminder.endTime ? ' until ' + reminder.endTime : ''}</p>
+                    </div>
+                    <div class="reminder-status">
+                        <span class="status-badge ${reminder.active ? 'active' : 'inactive'}">
+                            <span class="status-dot ${reminder.active ? 'active' : 'inactive'}"></span>
+                            ${reminder.active ? 'Active' : 'Paused'}
+                        </span>
+                        <button class="btn-secondary" onclick="toggleReminder(${reminder.id})" style="margin: 0 5px; padding: 8px 12px; font-size: 0.85em;">
+                            ${reminder.active ? 'Pause' : 'Resume'}
+                        </button>
+                        <button class="btn-danger" onclick="deleteReminder(${reminder.id})" style="padding: 8px 12px; font-size: 0.85em;">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showSuccessMessage() {
+            const msg = document.getElementById('successMessage');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            checkNotificationPermission();
+            const reminders = getReminders();
+            reminders.forEach(reminder => {
+                if (reminder.active) {
+                    startReminderInterval(reminder);
+                }
+            });
+            renderReminders();
+        });
+
+        // Restore intervals on page reload
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem(INTERVALS_STORAGE_KEY, JSON.stringify(Object.keys(activeIntervals)));
+        });
+    </script>
+</body>
+</html>
